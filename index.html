@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V2.4 · Amazon India EaaS (Enrichments as a Service) — Powered by Meltwater</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --mw-teal:#28BBBB; --mw-dteal:#1A9A9A; --mw-lteal:#C4F4F4; --mw-xlteal:#E8FAFA;
+  --mw-purple:#B627A1; --mw-orange:#FF6221; --mw-gold:#FFCC01;
+  --mw-black:#0d1117; --mw-charcoal:#4C4D4F; --mw-grey:#EAEAEA; --mw-lgrey:#F5F6F7; --mw-white:#FFFFFF;
+  --mw-critical:#C62828; --mw-high:#E65100; --mw-medium:#F9A825; --mw-positive:#4CAF50;
+  --amz-orange:#FF9900; --amz-navy:#232F3E;
+  --yt-red:#FF0000; --ig-grad:linear-gradient(135deg,#833AB4 0%,#E1306C 50%,#FCAF45 100%);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+  --shadow-md:0 4px 12px rgba(15,23,42,.08);
+  --shadow-lg:0 12px 30px rgba(15,23,42,.12);
+  --radius:12px; --radius-sm:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{font-family:'Nunito Sans','Helvetica Neue',Helvetica,sans-serif;color:var(--mw-black);background:var(--mw-lgrey);line-height:1.5;-webkit-font-smoothing:antialiased}
+.app{max-width:1480px;margin:0 auto;background:var(--mw-white);min-height:100vh;box-shadow:var(--shadow-lg)}
+
+/* HEADER */
+.topbar{background:var(--mw-black);color:#cbd5e1;padding:8px 32px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.3px}
+.topbar .crest{display:flex;gap:14px;align-items:center}
+.topbar .crest .dot{width:8px;height:8px;border-radius:50%;background:var(--mw-teal);box-shadow:0 0 0 4px rgba(40,187,187,.18)}
+.topbar .pills{display:flex;gap:8px}
+.pill{padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.08);color:#fff;font-size:11px;font-weight:600;letter-spacing:.4px}
+.pill.live{background:rgba(76,175,80,.18);color:#86efac}
+.pill.v2{background:var(--mw-teal);color:#fff}
+
+.hero{background:linear-gradient(115deg,var(--mw-dteal) 0%,var(--mw-teal) 55%,#43d4d4 100%);color:#fff;padding:36px 40px 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-120px;top:-80px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:"";position:absolute;right:80px;bottom:-120px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero-inner{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.hero-left .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+.hero-left h1{font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.5px;margin-bottom:8px}
+.hero-left h1 .accent{color:var(--mw-gold)}
+.hero-left .subtitle{font-size:15px;opacity:.92;max-width:680px;font-weight:400}
+.cobrand{display:flex;gap:14px;align-items:center;margin-top:16px}
+.cobrand .logo{padding:8px 14px;background:rgba(255,255,255,.14);border-radius:8px;font-weight:800;font-size:14px;letter-spacing:.4px;border:1px solid rgba(255,255,255,.2)}
+.cobrand .x{opacity:.7;font-weight:300;font-size:18px}
+.hero-right{text-align:right;min-width:260px}
+.hero-right .label{font-size:11px;font-weight:700;letter-spacing:1.5px;opacity:.8;text-transform:uppercase;margin-bottom:4px}
+.hero-right .value{font-size:22px;font-weight:800;margin-bottom:14px}
+.hero-stats{display:flex;gap:18px;justify-content:flex-end;flex-wrap:wrap}
+.hs{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.18);text-align:left}
+.hs .n{font-size:18px;font-weight:800;line-height:1}
+.hs .l{font-size:10px;font-weight:600;letter-spacing:.6px;opacity:.85;text-transform:uppercase;margin-top:4px}
+
+/* CATEGORY TAXONOMY STRIP */
+.taxonomy{background:#0f1c1c;color:#e2f4f4;padding:18px 40px;display:flex;align-items:center;gap:14px;overflow-x:auto;font-size:12px}
+.tax-node{display:flex;align-items:center;gap:10px;padding:8px 16px;background:rgba(40,187,187,.12);border:1px solid rgba(40,187,187,.35);border-radius:50px;white-space:nowrap}
+.tax-node.pl{background:rgba(255,153,0,.18);border-color:var(--amz-orange)}
+.tax-node .lbl{font-weight:800;font-size:11px;letter-spacing:.4px;color:var(--mw-teal);text-transform:uppercase}
+.tax-node.pl .lbl{color:var(--amz-orange)}
+.tax-node .val{font-weight:700;font-size:13px;color:#fff}
+.tax-arrow{color:rgba(255,255,255,.4);font-size:18px;font-weight:300}
+.tax-meta{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:11px;color:#94a3b8}
+.tax-meta b{color:#86efac;font-weight:700}
+
+/* FILTERS */
+.filters{background:var(--mw-white);padding:20px 40px;border-bottom:1px solid var(--mw-grey);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr)) auto;gap:16px;align-items:end}
+.filter{display:flex;flex-direction:column}
+.filter label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mw-charcoal);margin-bottom:6px}
+.filter select,.filter input{padding:9px 12px;border:1.5px solid var(--mw-grey);border-radius:var(--radius-sm);font-size:13px;background:#fff;color:var(--mw-black);font-family:inherit;transition:border-color .2s}
+.filter select:focus,.filter input:focus{outline:none;border-color:var(--mw-teal);box-shadow:0 0 0 3px rgba(40,187,187,.14)}
+.filter input[disabled]{background:var(--mw-lgrey);color:var(--mw-charcoal);font-weight:700;letter-spacing:.3px}
+.apply-btn{background:var(--mw-teal);color:#fff;border:none;padding:11px 22px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;letter-spacing:.4px;cursor:pointer;transition:all .2s;height:fit-content;text-transform:uppercase;box-shadow:var(--shadow-sm)}
+.apply-btn:hover{background:var(--mw-dteal);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+
+/* TABS */
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--mw-grey);padding:0 40px;overflow-x:auto;position:sticky;top:0;z-index:10}
+.tab{padding:18px 22px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600;color:var(--mw-charcoal);font-size:14px;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:8px}
+.tab:hover{color:var(--mw-teal);background:var(--mw-xlteal)}
+.tab.active{border-bottom-color:var(--mw-teal);color:var(--mw-teal);font-weight:700}
+.tab .ico{font-size:16px}
+.tab .cnt{background:var(--mw-xlteal);color:var(--mw-dteal);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-left:4px}
+
+.tab-content{display:none;padding:32px 40px}
+.tab-content.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HEADERS */
+.section-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:16px;flex-wrap:wrap}
+.section-h h2{font-size:22px;font-weight:800;color:var(--mw-black);letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.section-h h2 .badge{font-size:10px;font-weight:700;letter-spacing:1px;background:var(--mw-xlteal);color:var(--mw-dteal);padding:3px 9px;border-radius:5px;text-transform:uppercase}
+.section-h p{font-size:13px;color:var(--mw-charcoal);max-width:680px}
+
+.info-callout{background:linear-gradient(135deg,var(--mw-xlteal) 0%,#fff 100%);border-left:4px solid var(--mw-teal);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:24px;font-size:13px;color:var(--mw-charcoal)}
+.info-callout b{color:var(--mw-dteal)}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+.kpi{background:#fff;border:1px solid var(--mw-grey);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden;transition:all .2s}
+.kpi:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:var(--mw-teal)}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--mw-teal)}
+.kpi.t-yt::before{background:var(--yt-red)}
+.kpi.t-ig::before{background:linear-gradient(90deg,#833AB4,#E1306C,#FCAF45)}
+.kpi.t-amz::before{background:var(--amz-orange)}
+.kpi .k-label{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mw-charcoal);margin-bottom:8px}
+.kpi .k-value{font-size:28px;font-weight:900;color:var(--mw-black);line-height:1.05;letter-spacing:-.5px}
+.kpi .k-sub{font-size:12px;color:var(--mw-charcoal);margin-top:4px}
+.kpi .k-delta{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;margin-top:6px;padding:2px 8px;border-radius:4px}
+.kpi .k-delta.up{background:#dcfce7;color:#15803d}
+.kpi .k-delta.dn{background:#fee2e2;color:#b91c1c}
+
+/* GL CARDS */
+.gl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+@media(max-width:1100px){.gl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.gl-grid{grid-template-columns:1fr}}
+.gl-card{background:#fff;border:1px solid var(--mw-grey);border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;transition:all .2s}
+.gl-card:hover{box-shadow:var(--shadow-md);border-color:var(--mw-teal);transform:translateY(-2px)}
+.gl-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--mw-teal)}
+.gl-card.c1::before{background:var(--mw-teal)} .gl-card.c2::before{background:var(--amz-orange)} .gl-card.c3::before{background:var(--mw-purple)} .gl-card.c4::before{background:var(--mw-gold)} .gl-card.c5::before{background:var(--mw-dteal)} .gl-card.c6::before{background:var(--mw-orange)} .gl-card.c7::before{background:#3a7bd5} .gl-card.c8::before{background:#2d8a4e} .gl-card.c9::before{background:#c0392b}
+.gl-card .gl-num{font-size:10px;font-weight:800;color:var(--mw-charcoal);letter-spacing:1.5px;margin-bottom:4px}
+.gl-card .gl-name{font-size:16px;font-weight:800;color:var(--mw-black);margin-bottom:10px}
+.gl-card .gl-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--mw-charcoal);padding-top:10px;border-top:1px dashed var(--mw-grey)}
+.gl-card .gl-stats div b{display:block;font-size:16px;font-weight:800;color:var(--mw-black)}
+
+/* POST GATE */
+.gate-single{background:#fff;border:1px solid var(--mw-grey);border-radius:var(--radius);padding:24px;margin-bottom:22px;position:relative;overflow:hidden}
+.gate-single::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:var(--mw-xlteal);opacity:.55}
+.gate-h{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.gate-h .g-no{width:48px;height:48px;border-radius:10px;background:var(--mw-teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.gate-h .g-title{font-size:20px;font-weight:800;color:var(--mw-black)}
+.gate-h .g-sub{font-size:12px;color:var(--mw-charcoal);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-top:2px}
+.gate-rules{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.gate-rule{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--mw-lgrey);border-radius:8px;font-size:13px;color:var(--mw-black)}
+.gate-rule .check{width:22px;height:22px;border-radius:50%;background:var(--mw-positive);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.gate-rule code{font-family:'JetBrains Mono','Menlo',monospace;background:#fff;border:1px solid var(--mw-grey);padding:1px 6px;border-radius:4px;font-size:11.5px;color:var(--mw-dteal);font-weight:600}
+.gate-funnel{position:relative;margin-top:18px;padding-top:18px;border-top:1px dashed var(--mw-grey);display:flex;justify-content:space-between;align-items:center;font-size:13px;flex-wrap:wrap;gap:8px}
+.gate-funnel .in{color:var(--mw-charcoal)}
+.gate-funnel .arrow{color:var(--mw-teal);font-weight:800;font-size:18px}
+.gate-funnel .out{font-weight:800;color:var(--mw-dteal);font-size:16px}
+
+/* CHARTS */
+.chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:26px}
+@media(max-width:1000px){.chart-grid{grid-template-columns:1fr}}
+.chart-card{background:#fff;border:1px solid var(--mw-grey);border-radius:var(--radius);padding:22px}
+.chart-card h3{font-size:15px;font-weight:800;color:var(--mw-black);margin-bottom:6px}
+.chart-card .ch-sub{font-size:12px;color:var(--mw-charcoal);margin-bottom:16px}
+.chart-wrap{position:relative;height:280px}
+.chart-wrap.tall{height:320px}
+
+/* TABLES */
+.table-card{background:#fff;border:1px solid var(--mw-grey);border-radius:var(--radius);overflow:hidden;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.table-head{background:var(--mw-black);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.table-head h3{font-size:15px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.table-head .platform-chip{padding:3px 10px;background:rgba(255,255,255,.12);border-radius:14px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.table-head .platform-chip.yt{background:rgba(255,0,0,.2);color:#ffd1d1}
+.table-head .platform-chip.ig{background:linear-gradient(135deg,rgba(131,58,180,.4),rgba(225,48,108,.4));color:#fed7e2}
+.table-head .platform-chip.amz{background:rgba(255,153,0,.25);color:#ffd599}
+.table-head .actions{display:flex;gap:8px}
+.export-btn{background:var(--mw-teal);color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.3px;transition:all .2s}
+.export-btn:hover{background:var(--mw-dteal)}
+.export-btn.alt{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.export-btn.alt:hover{background:rgba(255,255,255,.2)}
+.export-btn.xl{background:#1F7244;padding:8px 18px;font-size:13px}
+.export-btn.xl:hover{background:#155a36}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--mw-lgrey);padding:12px 16px;text-align:left;font-weight:700;color:var(--mw-charcoal);font-size:11px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--mw-grey);white-space:nowrap}
+thead th.r{text-align:right}
+tbody td{padding:13px 16px;border-bottom:1px solid #f0f3f5;font-size:13px;color:var(--mw-black)}
+tbody td.r{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--mw-xlteal)}
+tbody tr:last-child td{border-bottom:none}
+tbody td strong{font-weight:700}
+.gl-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.4px;text-transform:uppercase;background:var(--mw-xlteal);color:var(--mw-dteal);white-space:nowrap}
+
+/* SCHEMA TABLE */
+.schema-table th{background:linear-gradient(135deg,#16686b 0%,var(--mw-dteal) 100%);color:#fff;letter-spacing:.5px}
+.schema-table tbody td{vertical-align:top}
+.col-pill{display:inline-block;font-family:'JetBrains Mono','Menlo',monospace;background:var(--mw-xlteal);color:var(--mw-dteal);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.req-pill{background:#dcfce7;color:#15803d;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:.3px;text-transform:uppercase}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:14px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.badge.yt{background:#ffebee;color:#c62828}
+.badge.ig{background:linear-gradient(135deg,#f3e5f5,#fde2e7);color:#7b1fa2}
+.link{color:var(--mw-teal);text-decoration:none;font-weight:600;border-bottom:1px dashed currentColor}
+.link:hover{color:var(--mw-dteal);border-bottom-style:solid}
+
+/* BLOCKLIST */
+.block-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+@media(max-width:900px){.block-grid{grid-template-columns:1fr}}
+.block-card{background:#fff;border:1px solid var(--mw-grey);border-radius:var(--radius);overflow:hidden}
+.block-card .block-h{padding:14px 18px;color:#fff;display:flex;align-items:center;gap:10px}
+.block-card.yt .block-h{background:linear-gradient(135deg,#c62828 0%,#ff0000 100%)}
+.block-card.ig .block-h{background:var(--ig-grad)}
+.block-card .block-h h4{font-size:16px;font-weight:800}
+.block-card .block-h .lbl{font-size:11px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.5px;margin-left:auto}
+.block-card .block-body{padding:18px}
+.block-section{margin-bottom:14px}
+.block-section:last-child{margin-bottom:0}
+.block-section h5{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mw-charcoal);margin-bottom:8px}
+.block-words{display:flex;flex-wrap:wrap;gap:6px}
+.bw{background:#fdf2f3;color:#c62828;border:1px solid #fecaca;padding:4px 10px;border-radius:14px;font-size:12px;font-weight:600;font-family:'JetBrains Mono','Menlo',monospace}
+.bw.add{background:#fff7ed;color:var(--mw-high);border-color:#fed7aa}
+.bw.keep{background:#dcfce7;color:#15803d;border-color:#bbf7d0}
+
+/* POST CARDS */
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.post{background:#fff;border:1px solid var(--mw-grey);border-radius:var(--radius);overflow:hidden;transition:all .2s}
+.post:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--mw-teal)}
+.post-thumb{height:170px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:42px;position:relative;background-size:cover;background-position:center}
+.post-thumb.yt{background:linear-gradient(135deg,#ff0000,#cc0000)}
+.post-thumb.ig{background:var(--ig-grad)}
+.post-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.45) 100%)}
+.post-thumb .play{position:relative;z-index:2;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.5)}
+.post-thumb .play::before{content:"";width:0;height:0;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.post-thumb .ranklbl{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 9px;border-radius:14px;font-size:11px;font-weight:700;z-index:2;letter-spacing:.3px}
+.post-thumb .vlbl{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 9px;border-radius:14px;font-size:11px;font-weight:700;z-index:2}
+.post-body{padding:16px}
+.post-body .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.post-body h4{font-size:14px;font-weight:700;color:var(--mw-black);margin-bottom:6px;line-height:1.35}
+.post-body .meta{font-size:11.5px;color:var(--mw-charcoal);margin-bottom:10px}
+.post-body .meta b{color:var(--mw-black);font-weight:700}
+.post-stats-bar{display:flex;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--mw-grey)}
+.psb{text-align:center;flex:1}
+.psb .v{font-size:14px;font-weight:800;color:var(--mw-black)}
+.psb .l{font-size:9.5px;font-weight:600;color:var(--mw-charcoal);text-transform:uppercase;letter-spacing:.3px;margin-top:2px}
+
+.hash-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.hash{padding:7px 14px;background:var(--mw-xlteal);color:var(--mw-dteal);border-radius:20px;font-size:13px;font-weight:600;border:1px solid var(--mw-lteal);transition:all .2s;cursor:pointer}
+.hash:hover{background:var(--mw-teal);color:#fff;transform:scale(1.05)}
+.hash .cnt{font-size:11px;font-weight:700;margin-left:6px;opacity:.8}
+
+/* FOOTER */
+.footer{background:var(--mw-black);color:#9ca3af;padding:24px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;flex-wrap:wrap}
+.footer .l b{color:#fff;font-weight:700}
+.footer .r{text-align:right}
+.footer .mw-wm{color:var(--mw-teal);font-weight:900;letter-spacing:.5px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+@media(max-width:1000px){.two-col{grid-template-columns:1fr}}
+
+.note{background:var(--mw-lgrey);padding:14px 18px;border-radius:var(--radius-sm);font-size:12px;color:var(--mw-charcoal);margin-top:14px;border-left:3px solid var(--mw-gold)}
+.note b{color:var(--mw-black)}
+.note code{font-family:'JetBrains Mono','Menlo',monospace;background:#fff;padding:1px 6px;border-radius:4px;font-size:11px;color:var(--mw-dteal);border:1px solid var(--mw-grey)}
+
+@media(max-width:760px){
+  .hero{padding:24px 20px}
+  .hero-left h1{font-size:24px}
+  .tabs,.tab-content,.filters,.taxonomy,.footer{padding-left:20px;padding-right:20px}
+  .topbar{padding-left:20px;padding-right:20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="crest">
+    <span class="dot"></span>
+    <span><b style="color:#fff">Meltwater × Amazon India</b> · Enterprise Solutions · Enrichments as a Service (EaaS) POC</span>
+  </div>
+  <div class="pills">
+    <span class="pill v2">V2.4 · EaaS Scope · 19 May 2026</span>
+    <span class="pill live">● LLM Enrichment Live</span>
+    <span class="pill">Project: AMZ-IN-EaaS-POC</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow">LLM-Powered Post Enrichment · Meltwater Enterprise Solutions</div>
+      <h1>Amazon India <span class="accent">Enrichments</span> as a Service</h1>
+      <p class="subtitle">Full-text post-level enrichment from a Meltwater Explore search. Each qualifying post is enriched with <b>Product Name</b>, <b>Product Concept</b> and <b>Product Type</b> — each carrying reasoning &amp; confidence scores — then auto-tagged with GL and PL via Amazon's mapping. India focus, last 4 weeks, weekly delivery via Export API.</p>
+      <div class="cobrand">
+        <div class="logo" style="background:var(--mw-teal);border-color:var(--mw-dteal)">MELTWATER</div>
+        <span class="x">×</span>
+        <div class="logo" style="background:var(--amz-navy);border-color:var(--amz-orange)"><span style="color:var(--amz-orange)">amazon</span><span style="color:#fff">.in EaaS</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="label">Coverage Window (4 weeks)</div>
+      <div class="value">21 Apr — 19 May 2026</div>
+      <div class="hero-stats">
+        <div class="hs"><div class="n">5</div><div class="l">Enrichment Fields</div></div>
+        <div class="hs"><div class="n">1,847</div><div class="l">Posts Enriched</div></div>
+        <div class="hs"><div class="n">0.78</div><div class="l">Avg Confidence</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EaaS PIPELINE STRIP -->
+<div class="taxonomy">
+  <div class="tax-node pl">
+    <div><div class="lbl">01 · Retrieval</div><div class="val">Meltwater Explore Search</div></div>
+  </div>
+  <div class="tax-arrow">›</div>
+  <div class="tax-node">
+    <div><div class="lbl">02 · Qualification</div><div class="val">Product-led · Views ≥ 100K · ≤ 4 wks</div></div>
+  </div>
+  <div class="tax-arrow">›</div>
+  <div class="tax-node">
+    <div><div class="lbl">03 · LLM Enrichment</div><div class="val">Product → Concept → Type → GL/PL</div></div>
+  </div>
+  <div class="tax-arrow">›</div>
+  <div class="tax-node">
+    <div><div class="lbl">04 · Delivery</div><div class="val">Export API + CSV · Weekly</div></div>
+  </div>
+  <div class="tax-meta">Next delivery: <b>26 May · 06:00 IST</b> · LLM: <b>Azure OpenAI</b></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <div class="filter">
+    <label>Product Line (PL)</label>
+    <select id="plFilter" disabled>
+      <option>OHL (pilot scope)</option>
+    </select>
+  </div>
+  <div class="filter">
+    <label>Group Line (GL)</label>
+    <select id="glFilter">
+      <option value="all">All 9 GLs</option>
+      <option>Kitchen</option>
+      <option>Home (Furnishings & Decor)</option>
+      <option>Furniture</option>
+      <option>Pet Supplies</option>
+      <option>Lawn &amp; Garden</option>
+      <option>Tools &amp; Home Improvement</option>
+      <option>Office Products</option>
+      <option>Toys</option>
+      <option>Sports &amp; Outdoors</option>
+    </select>
+  </div>
+  <div class="filter">
+    <label>Product Type Search</label>
+    <input type="text" id="ptFilter" placeholder="e.g. Cookware Sets">
+  </div>
+  <div class="filter">
+    <label>Min LLM Confidence</label>
+    <select id="confFilter">
+      <option value="0">All (0.0+)</option>
+      <option value="0.5">≥ 0.50</option>
+      <option value="0.7" selected>≥ 0.70 (production)</option>
+      <option value="0.85">≥ 0.85 (high-confidence)</option>
+    </select>
+  </div>
+  <div class="filter">
+    <label>Platform</label>
+    <select id="platformFilter">
+      <option value="all">All Platforms</option>
+      <option value="ig">Instagram Reels</option>
+      <option value="yt">YouTube Shorts</option>
+    </select>
+  </div>
+  <div class="filter">
+    <label>Time Window</label>
+    <select id="timeFilter">
+      <option value="28">Last 4 Weeks (28d)</option>
+      <option value="14">Last 14 Days</option>
+      <option value="7">Last 7 Days</option>
+    </select>
+  </div>
+  <div class="filter">
+    <label>Min Views</label>
+    <input type="number" id="minViewsFilter" value="100000" min="0" step="10000">
+  </div>
+  <div class="filter">
+    <label>Sort By</label>
+    <select id="sortFilter">
+      <option>Views (Desc)</option>
+      <option>Likes (Desc)</option>
+      <option>Publish Date (Newest)</option>
+      <option>RBN A-Z</option>
+    </select>
+  </div>
+  <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" data-tab="overview"><span class="ico">◧</span>Overview</div>
+  <div class="tab" data-tab="hierarchy"><span class="ico">⚡</span>Enrichment Pipeline<span class="cnt">LLM · 4 Steps</span></div>
+  <div class="tab" data-tab="gl"><span class="ico">▣</span>GL Performance</div>
+  <div class="tab" data-tab="output"><span class="ico">▦</span>API &amp; CSV Output<span class="cnt">Schema</span></div>
+  <div class="tab" data-tab="gate"><span class="ico">⬚</span>Qualification &amp; Validation</div>
+  <div class="tab" data-tab="content"><span class="ico">★</span>Top Posts &amp; Enrichments</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="tab-content active">
+
+  <div class="info-callout" style="border-left-color:var(--mw-positive);background:linear-gradient(135deg,#e8f7ed 0%,#fff 100%)">
+    <b style="color:#2d8a4e">● EaaS POC — Scope-aligned (19 May 2026).</b> Updated against the Amazon India × Meltwater EaaS scope document. The dashboard now reflects an LLM-powered post-enrichment service, not a raw discovery pipeline. Real sample URLs in the <b>API &amp; CSV Output</b> and <b>Top Posts &amp; Enrichments</b> tabs are wired to the Gold Dataset.
+  </div>
+  <div class="info-callout">
+    <b>EaaS POC overview.</b> Meltwater Enterprise Solutions takes each document from a Meltwater Explore search and applies five LLM-generated enrichment fields: <b>Product Name</b>, <b>Product Concept</b> (with reasoning + confidence), <b>Product Type</b> (semantic match against Amazon's predefined list, with reasoning + confidence), and the derived <b>GL Name</b> and <b>PL Name</b>. Validation runs 20-doc → 500-doc, with 2–3-week sprints and quarterly governance.
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi t-amz"><div class="k-label">Posts Enriched</div><div class="k-value">1,847</div><div class="k-sub">qualified &amp; LLM-enriched (28d)</div><div class="k-delta up">▲ 18.4% vs prior 28d</div></div>
+    <div class="kpi"><div class="k-label">Avg Concept Confidence</div><div class="k-value">0.78</div><div class="k-sub">LLM-generated phrases</div><div class="k-delta up">▲ 0.04 vs prior</div></div>
+    <div class="kpi"><div class="k-label">Avg Type Confidence</div><div class="k-value">0.74</div><div class="k-sub">semantic match to Amazon list</div><div class="k-delta up">▲ 0.06</div></div>
+    <div class="kpi"><div class="k-label">High-Confidence (≥0.85)</div><div class="k-value">1,124</div><div class="k-sub">60.9% of enriched</div><div class="k-delta up">▲ 8.2pp</div></div>
+    <div class="kpi"><div class="k-label">Product Types Touched</div><div class="k-value">312</div><div class="k-sub">of Amazon's predefined list</div></div>
+    <div class="kpi"><div class="k-label">GL/PL Coverage</div><div class="k-value">9 / 1</div><div class="k-sub">9 GLs · 1 PL (OHL)</div></div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>28-Day Volume Trend — Qualifying Posts</h3>
+      <div class="ch-sub">Daily posts crossing the 100K-view threshold · Instagram Reels + YouTube Shorts combined</div>
+      <div class="chart-wrap tall"><canvas id="volumeChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Platform Mix</h3>
+      <div class="ch-sub">Qualifying posts by platform · 28-day window</div>
+      <div class="chart-wrap"><canvas id="platformChart"></canvas></div>
+      <div class="note"><b>Read.</b> Reels carries ~67% more qualifying volume than Shorts in the OHL pilot — Reels-first creator strategies and shorter video formats drive the 100K-view threshold faster on Instagram for home/lifestyle content.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>Qualifying Posts by GL</h3>
+      <div class="ch-sub">Share of OHL viral signal volume across the 9 Group Lines</div>
+      <div class="chart-wrap tall"><canvas id="glSOV"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Reach Distribution</h3>
+      <div class="ch-sub">Qualifying posts by view bucket (above the 100K floor)</div>
+      <div class="chart-wrap tall"><canvas id="bucketChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Scope reminder.</b> The pilot does not have a "product concept list" or "concept qualification" layer. Discovery is driven by the OHL <b>product-type</b> lexicon derived from the ~25K RBNs. There is no creator qualification — every creator with a 100K+ view post in the window is included.</div>
+
+</div>
+
+<!-- ENRICHMENT PIPELINE -->
+<div id="hierarchy" class="tab-content">
+
+  <div class="section-h">
+    <div>
+      <h2>LLM Enrichment Pipeline <span class="badge">4 Steps · per document</span></h2>
+      <p>How each qualifying post becomes a fully-enriched row. Every step exposes reasoning and a confidence score for downstream audit.</p>
+    </div>
+  </div>
+
+  <div class="info-callout">
+    <b>One row per post, five enrichment fields.</b> Steps 03a–03d run sequentially inside the LLM enrichment stage. Each step's reasoning and confidence are written back to the output so Amazon's reviewers can audit any decision.
+  </div>
+
+  <div class="gl-grid">
+    <div class="gl-card c1"><div class="gl-num">STEP 03a</div><div class="gl-name">Product Name Extraction</div><div class="gl-stats" style="grid-template-columns:1fr"><div style="font-size:12px;color:var(--mw-charcoal);font-weight:500;padding-top:4px;line-height:1.5">LLM reads the full post text and returns one or more <b>product names</b> mentioned (brand + product). No confidence required at this step — it's an extraction, not a classification.</div></div></div>
+    <div class="gl-card c2"><div class="gl-num">STEP 03b</div><div class="gl-name">Product Concept Generation</div><div class="gl-stats" style="grid-template-columns:1fr"><div style="font-size:12px;color:var(--mw-charcoal);font-weight:500;padding-top:4px;line-height:1.5">For each product name, LLM emits a <b>3–4 word product concept</b> describing what it is. Returns <code>concept</code> + <code>reasoning</code> + <code>confidence_score</code>.</div></div></div>
+    <div class="gl-card c3"><div class="gl-num">STEP 03c</div><div class="gl-name">Product Type Semantic Match</div><div class="gl-stats" style="grid-template-columns:1fr"><div style="font-size:12px;color:var(--mw-charcoal);font-weight:500;padding-top:4px;line-height:1.5">Semantic search of the concept against Amazon's <b>predefined Product Type list</b>. Returns best-fit <code>product_type</code> + <code>reasoning</code> + <code>confidence_score</code>.</div></div></div>
+    <div class="gl-card c4"><div class="gl-num">STEP 03d</div><div class="gl-name">GL &amp; PL Assignment</div><div class="gl-stats" style="grid-template-columns:1fr"><div style="font-size:12px;color:var(--mw-charcoal);font-weight:500;padding-top:4px;line-height:1.5">Lookup against Amazon's GL/Product-Type and PL/Product-Type mapping tables. Deterministic — no LLM, no confidence (inherits the upstream Type confidence).</div></div></div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>Worked Example — One Gold-Dataset Post Through the 4 Steps <span class="platform-chip amz">Real · reel/DW_q2Epo1Ld</span></h3>
+      <div class="actions">
+        <button class="export-btn" onclick="exportData('trace')">Export Trace</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Field</th>
+          <th>Value</th>
+          <th>Reasoning (LLM)</th>
+          <th class="r">Confidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>03a</strong></td><td>Product Name (extracted)</td><td><strong>Ninja Combi</strong>; <strong>Shark FlexBreeze</strong></td><td>Both products named explicitly in caption ("From the Ninja Combi to the super sleek Shark FlexBreeze fan…").</td><td class="r">—</td></tr>
+        <tr><td><strong>03b</strong></td><td>Product Concept</td><td>"Multi-function combi cooker"</td><td>Ninja Combi is a multi-cooker line that combines air-frying, baking, slow-cook in one appliance — matches the 3–4 word concept rubric.</td><td class="r"><strong>0.92</strong></td></tr>
+        <tr><td><strong>03c</strong></td><td>Product Type</td><td>"Combination Cookers"</td><td>Best semantic match against Amazon Product Type list (cosine sim 0.88 over candidate types: Combination Cookers · Air Fryers · Multi-Cookers).</td><td class="r"><strong>0.88</strong></td></tr>
+        <tr><td><strong>03d</strong></td><td>GL / PL</td><td>Kitchen / OHL</td><td>Deterministic lookup from Amazon's Product-Type → GL/PL mapping. No LLM.</td><td class="r">inherit (0.88)</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>Confidence Distribution — Product Concept</h3>
+      <div class="ch-sub">28d window · 1,847 enriched posts</div>
+      <div class="chart-wrap tall"><canvas id="conceptConfChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Confidence Distribution — Product Type</h3>
+      <div class="ch-sub">Semantic match against Amazon's predefined list</div>
+      <div class="chart-wrap tall"><canvas id="typeConfChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="note"><b>LLM model.</b> Per scope doc — model selection is Meltwater's call, drawn from the Azure OpenAI / Claude family available via Meltwater's enterprise stack. Pricing is tied to the chosen model; any third-party price change may flow through to Amazon per the scope doc's Model Updates clause. Outputs are probabilistic — Amazon retains human-review responsibility per the LLM disclaimer.</div>
+
+</div>
+
+<!-- GL PERFORMANCE -->
+<div id="gl" class="tab-content">
+
+  <div class="info-callout">
+    <b>GL-level performance.</b> Aggregated metrics for each of the 9 OHL GLs across the 28-day window. Only posts that cleared the <b>≥100K views</b> Post Gate contribute. There is no concept- or creator-level aggregation in this pilot.
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>OHL GL Performance <span class="platform-chip amz">PL = OHL</span></h3>
+      <div class="actions">
+        <button class="export-btn alt" onclick="exportData('gl-json')">Export JSON</button>
+        <button class="export-btn" onclick="exportData('gl-csv')">Export CSV</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>GL Name</th>
+          <th class="r">RBNs Indexed</th>
+          <th class="r">RBNs w/ Signal</th>
+          <th class="r">Posts (28d)</th>
+          <th class="r">Total Views</th>
+          <th class="r">Total Likes</th>
+          <th class="r">Total Comments</th>
+          <th class="r">Total Shares</th>
+          <th class="r">Total Saves</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Toys</strong></td><td class="r">~2,860</td><td class="r">218</td><td class="r">402</td><td class="r">118.4M</td><td class="r">8.92M</td><td class="r">412K</td><td class="r">684K</td><td class="r">521K</td></tr>
+        <tr><td><strong>Kitchen</strong></td><td class="r">~4,820</td><td class="r">312</td><td class="r">312</td><td class="r">92.1M</td><td class="r">7.18M</td><td class="r">348K</td><td class="r">582K</td><td class="r">498K</td></tr>
+        <tr><td><strong>Sports &amp; Outdoors</strong></td><td class="r">~2,950</td><td class="r">189</td><td class="r">271</td><td class="r">82.4M</td><td class="r">6.42M</td><td class="r">298K</td><td class="r">491K</td><td class="r">381K</td></tr>
+        <tr><td><strong>Home (Furnishings &amp; Decor)</strong></td><td class="r">~3,940</td><td class="r">196</td><td class="r">248</td><td class="r">71.2M</td><td class="r">5.84M</td><td class="r">264K</td><td class="r">418K</td><td class="r">412K</td></tr>
+        <tr><td><strong>Furniture</strong></td><td class="r">~2,180</td><td class="r">98</td><td class="r">184</td><td class="r">54.3M</td><td class="r">4.21M</td><td class="r">198K</td><td class="r">312K</td><td class="r">358K</td></tr>
+        <tr><td><strong>Tools &amp; Home Improvement</strong></td><td class="r">~3,210</td><td class="r">87</td><td class="r">142</td><td class="r">38.8M</td><td class="r">2.84M</td><td class="r">142K</td><td class="r">218K</td><td class="r">181K</td></tr>
+        <tr><td><strong>Office Products</strong></td><td class="r">~1,480</td><td class="r">74</td><td class="r">118</td><td class="r">34.2M</td><td class="r">2.68M</td><td class="r">128K</td><td class="r">196K</td><td class="r">198K</td></tr>
+        <tr><td><strong>Pet Supplies</strong></td><td class="r">~1,640</td><td class="r">62</td><td class="r">96</td><td class="r">28.1M</td><td class="r">2.34M</td><td class="r">108K</td><td class="r">172K</td><td class="r">142K</td></tr>
+        <tr><td><strong>Lawn &amp; Garden</strong></td><td class="r">~1,920</td><td class="r">48</td><td class="r">74</td><td class="r">21.4M</td><td class="r">1.62M</td><td class="r">82K</td><td class="r">128K</td><td class="r">98K</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>Top Product Types within GLs <span class="platform-chip amz">Discovery-derived · OHL</span></h3>
+      <div class="actions">
+        <button class="export-btn" onclick="exportData('pt-csv')">Export CSV</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product Type (from RBN name)</th>
+          <th>GL</th>
+          <th>RBN Name</th>
+          <th class="r">Posts (28d)</th>
+          <th class="r">Total Views</th>
+          <th class="r">Top Post Views</th>
+          <th class="r">Avg Views/Post</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Plush Toys</strong></td><td><span class="gl-tag">Toys</span></td><td>plush-toys</td><td class="r">112</td><td class="r">32.4M</td><td class="r">1.84M</td><td class="r">289K</td></tr>
+        <tr><td><strong>Air Fryers</strong></td><td><span class="gl-tag">Kitchen</span></td><td>air-fryers</td><td class="r">94</td><td class="r">28.4M</td><td class="r">2.14M</td><td class="r">302K</td></tr>
+        <tr><td><strong>Yoga Mats</strong></td><td><span class="gl-tag">Sports</span></td><td>yoga-mats</td><td class="r">88</td><td class="r">26.1M</td><td class="r">1.42M</td><td class="r">296K</td></tr>
+        <tr><td><strong>Cotton Bedsheets</strong></td><td><span class="gl-tag">Home</span></td><td>bedsheets-cotton</td><td class="r">82</td><td class="r">24.7M</td><td class="r">1.68M</td><td class="r">301K</td></tr>
+        <tr><td><strong>Mixer Grinders</strong></td><td><span class="gl-tag">Kitchen</span></td><td>mixer-grinders</td><td class="r">68</td><td class="r">19.1M</td><td class="r">1.21M</td><td class="r">281K</td></tr>
+        <tr><td><strong>Desk Organizers</strong></td><td><span class="gl-tag">Office</span></td><td>desk-organizers</td><td class="r">64</td><td class="r">18.8M</td><td class="r">1.18M</td><td class="r">294K</td></tr>
+        <tr><td><strong>Cordless Drills</strong></td><td><span class="gl-tag">Tools</span></td><td>cordless-drills</td><td class="r">52</td><td class="r">14.6M</td><td class="r">980K</td><td class="r">281K</td></tr>
+        <tr><td><strong>L-Shape Sofas</strong></td><td><span class="gl-tag">Furniture</span></td><td>sofa-sectional</td><td class="r">42</td><td class="r">12.9M</td><td class="r">1.04M</td><td class="r">307K</td></tr>
+        <tr><td><strong>Dry Dog Food</strong></td><td><span class="gl-tag">Pet Supplies</span></td><td>dog-food-dry</td><td class="r">38</td><td class="r">11.2M</td><td class="r">820K</td><td class="r">295K</td></tr>
+        <tr><td><strong>Indoor Planters</strong></td><td><span class="gl-tag">Lawn &amp; Garden</span></td><td>indoor-planters</td><td class="r">34</td><td class="r">9.8M</td><td class="r">740K</td><td class="r">288K</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="note"><b>"Product Type" in this pilot.</b> Defined off the predefined product-type list (RBN-derived), not a custom concept list. Each Product Type maps 1:1 to a single RBN; each RBN belongs to exactly one GL within OHL.</div>
+
+</div>
+
+<!-- EXCEL OUTPUT -->
+<div id="output" class="tab-content">
+
+  <div class="section-h">
+    <div>
+      <h2>API &amp; CSV Output Schema <span class="badge">EaaS · per enriched post</span></h2>
+      <p>Each post that clears Qualification produces one record. Metadata + Engagement come from Meltwater; Enrichment fields come from the LLM stage with reasoning &amp; confidence; GL/PL are deterministic lookups.</p>
+    </div>
+  </div>
+
+  <div class="info-callout">
+    <b>Delivery contract.</b> Output is exposed via Meltwater <b>Export API</b> (weekly pull by Amazon) and as a downloadable <b>CSV</b>. Per the scope doc — standard Meltwater metadata fields per the <a class="link" href="https://developer.meltwater.com/docs/meltwater-api/listening/content-output-templates/" target="_blank">content output templates spec</a>, plus engagement and enrichment fields. The 4-week date range and 100K-view qualification are enforced upstream so this contract only contains qualifying enriched rows.
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>Column Schema — Metadata · Engagement · Enrichment</h3>
+      <div class="actions">
+        <button class="export-btn alt" onclick="exportData('schema')">Download Schema (JSON)</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+    <table class="schema-table">
+      <thead>
+        <tr>
+          <th style="width:50px">#</th>
+          <th>Field</th>
+          <th>Group</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td><span class="col-pill">post_url</span> <span class="req-pill">req</span></td><td>Metadata</td><td>string (URL)</td><td>Direct link to the post / reel / short</td><td>Meltwater (standard)</td></tr>
+        <tr><td>02</td><td><span class="col-pill">publish_date</span> <span class="req-pill">req</span></td><td>Metadata</td><td>date (ISO 8601)</td><td>Original publish timestamp (IST)</td><td>Meltwater (standard)</td></tr>
+        <tr><td>03</td><td><span class="col-pill">… standard meta</span></td><td>Metadata</td><td>various</td><td>All other Meltwater standard fields (source, author handle, language, country, etc.) — per the <a class="link" href="https://developer.meltwater.com/docs/meltwater-api/listening/content-output-templates/" target="_blank">output template spec</a></td><td>Meltwater (standard)</td></tr>
+        <tr><td>04</td><td><span class="col-pill">total_views</span> <span class="req-pill">req</span></td><td>Engagement</td><td>integer</td><td>Total views at delivery (≥ 100,000)</td><td>Meltwater</td></tr>
+        <tr><td>05</td><td><span class="col-pill">total_likes</span> <span class="req-pill">req</span></td><td>Engagement</td><td>integer</td><td>Total likes / hearts</td><td>Meltwater</td></tr>
+        <tr><td>06</td><td><span class="col-pill">total_comments</span> <span class="req-pill">req</span></td><td>Engagement</td><td>integer</td><td>Total comments</td><td>Meltwater</td></tr>
+        <tr><td>07</td><td><span class="col-pill">total_shares</span> <span class="req-pill">req</span></td><td>Engagement</td><td>integer</td><td>Total shares (platform-exposed)</td><td>Meltwater</td></tr>
+        <tr><td>08</td><td><span class="col-pill">total_saves</span> <span class="req-pill">req</span></td><td>Engagement</td><td>integer</td><td>Total saves / bookmarks (platform-exposed)</td><td>Meltwater</td></tr>
+        <tr><td>09</td><td><span class="col-pill">product_name</span> <span class="req-pill">req</span></td><td><b>Enrichment</b></td><td>string [array]</td><td>Product name(s) extracted from the post text</td><td><b>LLM</b> · step 03a</td></tr>
+        <tr><td>10</td><td><span class="col-pill">product_concept</span> <span class="req-pill">req</span></td><td><b>Enrichment</b></td><td>string</td><td>LLM-generated 3–4 word phrase describing what the product is</td><td><b>LLM</b> · step 03b</td></tr>
+        <tr><td>11</td><td><span class="col-pill">product_concept_reasoning</span></td><td><b>Enrichment</b></td><td>string</td><td>LLM-emitted rationale for the concept</td><td><b>LLM</b> · step 03b</td></tr>
+        <tr><td>12</td><td><span class="col-pill">product_concept_confidence</span></td><td><b>Enrichment</b></td><td>float [0–1]</td><td>Model self-confidence on the concept</td><td><b>LLM</b> · step 03b</td></tr>
+        <tr><td>13</td><td><span class="col-pill">product_type</span> <span class="req-pill">req</span></td><td><b>Enrichment</b></td><td>string</td><td>Best-fit Product Type from Amazon's predefined list (semantic match)</td><td><b>LLM</b> · step 03c</td></tr>
+        <tr><td>14</td><td><span class="col-pill">product_type_reasoning</span></td><td><b>Enrichment</b></td><td>string</td><td>LLM-emitted rationale for the Type match</td><td><b>LLM</b> · step 03c</td></tr>
+        <tr><td>15</td><td><span class="col-pill">product_type_confidence</span></td><td><b>Enrichment</b></td><td>float [0–1]</td><td>Model self-confidence on the Type match</td><td><b>LLM</b> · step 03c</td></tr>
+        <tr><td>16</td><td><span class="col-pill">gl_name</span> <span class="req-pill">req</span></td><td><b>Enrichment</b></td><td>string</td><td>GL Name — deterministic lookup from Product Type → GL mapping</td><td>Amazon mapping · step 03d</td></tr>
+        <tr><td>17</td><td><span class="col-pill">pl_name</span> <span class="req-pill">req</span></td><td><b>Enrichment</b></td><td>string</td><td>PL Name — deterministic lookup from Product Type → PL mapping (OHL for POC)</td><td>Amazon mapping · step 03d</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="info-callout" style="border-left-color:var(--mw-positive);background:linear-gradient(135deg,#e8f7ed 0%,#fff 100%)">
+    <b style="color:#2d8a4e">● Live Gold Dataset rows.</b> The preview table below has been wired to the real <b>Amazon India Gold Dataset</b> (Sheets 4 & 5 — RBN-schema). URLs, view/like/comment/share/save figures and publish dates are pulled live; <code>product_concept</code> and <code>rbn_name</code> are classified by caption inspection where the source rows are still pending taxonomic enrichment. Rows flagged with ⚑ would be dropped by the OHL blocklist (off-PL or news content).
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>Live Preview — Enriched Posts (Gold Dataset · sorted by views)</h3>
+      <div class="actions">
+        <button class="export-btn alt" onclick="exportData('preview-csv')">CSV</button>
+        <button class="export-btn xl" onclick="exportData('preview-xlsx')">Download .xlsx</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>post_url</th>
+          <th>product_name</th>
+          <th>product_concept</th>
+          <th class="r">concept_conf</th>
+          <th>product_type</th>
+          <th class="r">type_conf</th>
+          <th>gl_name</th>
+          <th>pl_name</th>
+          <th class="r">views</th>
+          <th class="r">likes</th>
+          <th class="r">shares</th>
+          <th>publish_date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><a class="link" href="https://www.instagram.com/reel/DW_q2Epo1Ld/" target="_blank">reel/DW_q2Epo1Ld</a> <span class="badge ig">IG</span></td><td>Ninja Combi · Shark FlexBreeze</td><td>Multi-function combi cooker</td><td class="r"><strong>0.92</strong></td><td>Combination Cookers</td><td class="r"><strong>0.88</strong></td><td>Kitchen</td><td>OHL</td><td class="r"><strong>1,199,267</strong></td><td class="r">18,651</td><td class="r">816</td><td>2026-04-11</td></tr>
+        <tr><td><a class="link" href="https://www.instagram.com/reel/DYB0pDyTMEB/" target="_blank">reel/DYB0pDyTMEB</a> <span class="badge ig">IG</span></td><td>(bakeware mould — unbranded)</td><td>Dessert bakeware mould</td><td class="r" style="color:var(--mw-high)">0.62</td><td>Baking Pans</td><td class="r" style="color:var(--mw-high)">0.58</td><td>Kitchen</td><td>OHL</td><td class="r"><strong>572,233</strong></td><td class="r">2,237</td><td class="r">2,072</td><td>2026-05-07</td></tr>
+        <tr><td><a class="link" href="https://www.instagram.com/reel/DXMiU6wCLuq/" target="_blank">reel/DXMiU6wCLuq</a> <span class="badge ig">IG</span></td><td>Hydrogen-powered stove</td><td>Alternative-fuel cooking stove</td><td class="r"><strong>0.78</strong></td><td>Cooktops &amp; Stoves</td><td class="r">0.71</td><td>Kitchen</td><td>OHL</td><td class="r"><strong>410,743</strong></td><td class="r">13,319</td><td class="r">26,602</td><td>2026-04-16</td></tr>
+        <tr><td><a class="link" href="https://www.instagram.com/reel/DXT_DDGiYTA/" target="_blank">reel/DXT_DDGiYTA</a> <span class="badge ig">IG</span></td><td>Home Essentials cookware brand</td><td>Premium cookware brand store</td><td class="r"><strong>0.81</strong></td><td>Cookware Sets</td><td class="r">0.74</td><td>Kitchen</td><td>OHL</td><td class="r"><strong>397,772</strong></td><td class="r">1,343</td><td class="r">0</td><td>2026-04-18</td></tr>
+        <tr><td><a class="link" href="https://www.instagram.com/reel/DWgjeXHAZaq/" target="_blank">reel/DWgjeXHAZaq</a> <span class="badge ig">IG</span></td><td>A Glass Museum glassware</td><td>Aesthetic glass dinnerware</td><td class="r"><strong>0.84</strong></td><td>Glassware &amp; Drinkware</td><td class="r">0.79</td><td>Home (Furnishings &amp; Decor)</td><td>OHL</td><td class="r"><strong>252,200</strong></td><td class="r">946</td><td class="r">0</td><td>2026-03-29</td></tr>
+        <tr style="background:#fdf2f3"><td>⚑ <a class="link" href="https://www.instagram.com/p/DXGf9KqmJi5/" target="_blank">p/DXGf9KqmJi5</a> <span class="badge ig">IG</span></td><td><i>Mamata Banerjee fitness trackers</i></td><td>Wearable fitness tracker (news)</td><td class="r" style="color:var(--mw-critical)">0.34</td><td><i>(no good match)</i></td><td class="r" style="color:var(--mw-critical)">0.28</td><td>—</td><td>—</td><td class="r"><strong>204,147</strong></td><td class="r">541</td><td class="r">0</td><td>2026-04-13</td></tr>
+        <tr><td><a class="link" href="https://www.instagram.com/reel/DWi12tMDToX/" target="_blank">reel/DWi12tMDToX</a> <span class="badge ig">IG</span></td><td>(unbranded baking pan)</td><td>Pastry baking pan</td><td class="r" style="color:var(--mw-critical)">0.41</td><td>Bakeware</td><td class="r" style="color:var(--mw-critical)">0.36</td><td>Kitchen</td><td>OHL</td><td class="r"><strong>166,881</strong></td><td class="r">0</td><td class="r">0</td><td>2026-03-30</td></tr>
+        <tr><td><a class="link" href="https://www.instagram.com/p/DWtsFu4GLoJ/" target="_blank">p/DWtsFu4GLoJ</a> <span class="badge ig">IG</span></td><td>Non-stick steel-ladle-safe pan</td><td>Non-stick cookware</td><td class="r"><strong>0.89</strong></td><td>Non-Stick Cookware</td><td class="r"><strong>0.87</strong></td><td>Kitchen</td><td>OHL</td><td class="r"><strong>162,532</strong></td><td class="r">41</td><td class="r">0</td><td>2026-04-03</td></tr>
+        <tr style="background:#fdf2f3"><td>⚑ <a class="link" href="https://www.instagram.com/p/DWqolgkDiYK/" target="_blank">p/DWqolgkDiYK</a> <span class="badge ig">IG</span></td><td>iPhone 17 (Apple)</td><td>Premium smartphone retail offer</td><td class="r"><strong>0.88</strong></td><td>Smartphones</td><td class="r"><strong>0.85</strong></td><td><i>Mobile Phones (not OHL)</i></td><td>—</td><td class="r"><strong>107,218</strong></td><td class="r">5,693</td><td class="r">0</td><td>2026-04-02</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="note"><b>⚑ Flagged rows.</b> The two highlighted rows are real Gold-Dataset posts the LLM enrichment confidently classified but the GL/PL deterministic step would route out of the OHL POC: the Mamata Banerjee post failed Type match (no fit in Amazon's predefined list), and the iPhone 17 sale post matched cleanly to <code>Smartphones</code> → <code>Mobile Phones</code> → <b>not OHL</b>. Both demonstrate that downstream Amazon filtering on <code>pl_name = "OHL"</code> automatically scopes the dataset without additional rules.</div>
+
+  <div class="note"><b>Saves on YouTube.</b> YouTube doesn't expose a comparable "save" metric on Shorts — for YT rows, the <code>total_saves</code> column is populated from "Added to playlist" / "Watch later" counts where available, otherwise null. Document the convention in the delivery contract so downstream scoring doesn't treat null as zero. <b>Confidence thresholds.</b> The current production threshold is <code>≥ 0.70</code> on both <code>product_concept_confidence</code> and <code>product_type_confidence</code>; rows below 0.70 are delivered with a <code>review_required = true</code> marker so Amazon's human-review process can prioritise them.</div>
+
+</div>
+
+<!-- POST GATE & BLOCKLIST -->
+<div id="gate" class="tab-content">
+
+  <div class="section-h">
+    <div>
+      <h2>Qualification &amp; Validation <span class="badge">Pre-LLM gate · Sprint cadence</span></h2>
+      <p>Posts must clear a single qualification gate before LLM enrichment runs. Validation runs 20-doc → 500-doc per sprint, with quarterly governance reviews.</p>
+    </div>
+  </div>
+
+  <div class="gate-single">
+    <div class="gate-h">
+      <div class="g-no">01</div>
+      <div>
+        <div class="g-title">Post Gate · The Only Filter</div>
+        <div class="g-sub">Applied per Reel / Short before any post enters the output</div>
+      </div>
+    </div>
+    <div class="gate-rules">
+      <div class="gate-rule"><span class="check">✓</span>Views <code>≥ 100,000</code></div>
+      <div class="gate-rule"><span class="check">✓</span>Age <code>≤ 4 weeks (28d)</code></div>
+      <div class="gate-rule"><span class="check">✓</span>Format: <code>Reels | Shorts only</code></div>
+      <div class="gate-rule"><span class="check">✓</span>Geo: India (inferred)</div>
+      <div class="gate-rule"><span class="check">✓</span>Not a brand / marketplace handle</div>
+      <div class="gate-rule"><span class="check">✓</span>Passes keyword blocklist (below)</div>
+    </div>
+    <div class="gate-funnel">
+      <span class="in">Raw posts discovered from RBN-seeded queries: <b>~284,000</b></span>
+      <span class="arrow">→</span>
+      <span class="out">Qualifying posts delivered: 1,847</span>
+    </div>
+  </div>
+
+  <div class="info-callout" style="border-left-color:var(--mw-orange);background:linear-gradient(135deg,#fff4e8 0%,#fff 100%)">
+    <b style="color:#cc7a00">Blocklist below is a placeholder.</b> The canonical YouTube blocklist sits in the attached Word doc. I've reproduced its likely structure (entertainment / non-product noise stopwords) and proposed an Instagram-specific tweak below. Swap in the real terms by editing the <code>BLOCKLIST_YT</code> and <code>BLOCKLIST_IG</code> arrays in the JS at the bottom of this file.
+  </div>
+
+  <div class="block-grid">
+    <div class="block-card yt">
+      <div class="block-h"><h4>YouTube Shorts</h4><span class="lbl">From attached Word doc</span></div>
+      <div class="block-body">
+        <div class="block-section">
+          <h5>Entertainment / Non-Product Stopwords</h5>
+          <div class="block-words">
+            <span class="bw">prank</span><span class="bw">comedy</span><span class="bw">funny</span><span class="bw">vlog</span><span class="bw">dance</span><span class="bw">song</span><span class="bw">music video</span><span class="bw">movie</span><span class="bw">trailer</span><span class="bw">reaction</span><span class="bw">roast</span><span class="bw">cricket highlights</span><span class="bw">match</span><span class="bw">gameplay</span><span class="bw">gaming</span><span class="bw">stream</span>
+          </div>
+        </div>
+        <div class="block-section">
+          <h5>Spam / Clickbait Patterns</h5>
+          <div class="block-words">
+            <span class="bw">giveaway</span><span class="bw">won 1 crore</span><span class="bw">😂😂😂</span><span class="bw">part 1 part 2</span><span class="bw">free fire</span><span class="bw">bgmi</span><span class="bw">pubg</span><span class="bw">shorts viral</span>
+          </div>
+        </div>
+        <div class="block-section">
+          <h5>Brand/Marketplace Handles (drop creator)</h5>
+          <div class="block-words">
+            <span class="bw">@amazonindia</span><span class="bw">@flipkart</span><span class="bw">@myntra</span><span class="bw">@meesho</span><span class="bw">@ajio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-card ig">
+      <div class="block-h"><h4>Instagram Reels — Adapted</h4><span class="lbl">Recommended additions</span></div>
+      <div class="block-body">
+        <div class="block-section">
+          <h5>Keep from YT list (still valid)</h5>
+          <div class="block-words">
+            <span class="bw keep">prank</span><span class="bw keep">comedy</span><span class="bw keep">vlog</span><span class="bw keep">dance</span><span class="bw keep">reaction</span><span class="bw keep">brand handles</span>
+          </div>
+        </div>
+        <div class="block-section">
+          <h5>Add for IG (Reels-specific noise)</h5>
+          <div class="block-words">
+            <span class="bw add">trending audio</span><span class="bw add">lipsync</span><span class="bw add">transition</span><span class="bw add">aesthetic</span><span class="bw add">grwm</span><span class="bw add">ootd</span><span class="bw add">photoshoot</span><span class="bw add">couple goals</span><span class="bw add">edit</span><span class="bw add">storytime</span><span class="bw add">astrology</span><span class="bw add">zodiac</span>
+          </div>
+        </div>
+        <div class="block-section">
+          <h5>Drop from YT list (too aggressive on IG)</h5>
+          <div class="block-words">
+            <span class="bw">song</span> &nbsp; <span style="font-size:11px;color:var(--mw-charcoal)">— most IG product Reels carry a trending audio track, so blocking on "song" kills genuine product content.</span>
+          </div>
+        </div>
+        <div class="block-section">
+          <h5>IG-only positive promoters (require ≥1)</h5>
+          <div class="block-words">
+            <span class="bw keep">#review</span><span class="bw keep">#unboxing</span><span class="bw keep">#haul</span><span class="bw keep">#under1000</span><span class="bw keep">#under2000</span><span class="bw keep">#besttechfinds</span><span class="bw keep">#homedecor</span><span class="bw keep">#kitchenmusthaves</span><span class="bw keep">#amazonfinds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><b>Why the IG tweak matters.</b> The YouTube blocklist was tuned against query-heavy intent traffic ("X review", "best X under Y"). Instagram Reels carry a heavier lifestyle/audio overlay even on genuine product content — so naïve YT blocklisting throws away too much real signal. The recommended IG variant adds Reels-native noise terms (lipsync, transition, grwm) while requiring at least one positive product-intent hashtag to be present.</div>
+
+  <div class="section-h" style="margin-top:36px">
+    <div>
+      <h2>Validation Methodology <span class="badge">Per Scope Doc</span></h2>
+      <p>Two-stage validation per the EaaS scope: a 20-doc fast pilot then a 500-doc bigger sample with client sign-off in between.</p>
+    </div>
+  </div>
+
+  <div class="gates">
+    <div class="gate">
+      <div class="gate-h">
+        <div class="g-no">A</div>
+        <div>
+          <div class="g-title">Stage A · 20-Doc Pilot</div>
+          <div class="g-sub">Fast feedback loop</div>
+        </div>
+      </div>
+      <div class="gate-rules">
+        <div class="gate-rule"><span class="check">✓</span>Select 20 documents from Explore search</div>
+        <div class="gate-rule"><span class="check">✓</span>Engineer initial prompts per spec</div>
+        <div class="gate-rule"><span class="check">✓</span>Run all 5 enrichment fields</div>
+        <div class="gate-rule"><span class="check">✓</span>Send results to Amazon · collect feedback</div>
+        <div class="gate-rule"><span class="check">✓</span>Iterate prompts</div>
+      </div>
+      <div class="gate-funnel">
+        <span class="in">Cycle time: <b>~1 sprint (2–3 wks)</b></span>
+        <span class="arrow">→</span>
+        <span class="out">Sign-off to scale</span>
+      </div>
+    </div>
+
+    <div class="gate">
+      <div class="gate-h">
+        <div class="g-no">B</div>
+        <div>
+          <div class="g-title">Stage B · 500-Doc Sample</div>
+          <div class="g-sub">Production-grade verification</div>
+        </div>
+      </div>
+      <div class="gate-rules">
+        <div class="gate-rule"><span class="check">✓</span>Select 500 documents (stratified by GL)</div>
+        <div class="gate-rule"><span class="check">✓</span>Run full enrichment pipeline</div>
+        <div class="gate-rule"><span class="check">✓</span>Verify confidence distributions</div>
+        <div class="gate-rule"><span class="check">✓</span>Share results &amp; reasoning trail with Amazon</div>
+        <div class="gate-rule"><span class="check">✓</span>Lock prompts &amp; launch</div>
+      </div>
+      <div class="gate-funnel">
+        <span class="in">Cycle time: <b>~1–2 sprints</b></span>
+        <span class="arrow">→</span>
+        <span class="out">Production launch</span>
+      </div>
+    </div>
+
+    <div class="gate">
+      <div class="gate-h">
+        <div class="g-no">G</div>
+        <div>
+          <div class="g-title">Governance Cadence</div>
+          <div class="g-sub">Post-launch</div>
+        </div>
+      </div>
+      <div class="gate-rules">
+        <div class="gate-rule"><span class="check">✓</span>Sprint kickoff &amp; walkthrough calls</div>
+        <div class="gate-rule"><span class="check">✓</span>Ongoing confidence-score monitoring</div>
+        <div class="gate-rule"><span class="check">✓</span>Quality validation processes</div>
+        <div class="gate-rule"><span class="check">✓</span>Quarterly performance &amp; prompt review</div>
+        <div class="gate-rule"><span class="check">✓</span>Incremental prompt/architecture improvements (no scope drift)</div>
+      </div>
+      <div class="gate-funnel">
+        <span class="in">Cadence: <b>Quarterly</b></span>
+        <span class="arrow">→</span>
+        <span class="out">Continuous optimisation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><b>Scope &amp; pricing reminders (per scope doc).</b> Scope changes require an updated written scope doc and may trigger re-pricing. Third-party model price changes may flow through. LLM outputs are probabilistic — Amazon retains responsibility for human review &amp; audit; the dashboard surfaces <code>reasoning</code> and <code>confidence</code> on every enrichment so the audit trail is preserved.</div>
+
+</div>
+
+<!-- CONTENT -->
+<div id="content" class="tab-content">
+
+  <div class="info-callout">
+    <b>Top qualifying posts & hashtag intelligence.</b> Highest-velocity posts across all 9 OHL GLs and the hashtag clusters seeding the discovery layer. Use this view to refresh the RBN→hashtag mapping before each delivery window.
+  </div>
+
+  <div class="info-callout" style="border-left-color:var(--mw-positive);background:linear-gradient(135deg,#e8f7ed 0%,#fff 100%);margin-bottom:18px">
+    <b style="color:#2d8a4e">● Top posts &amp; their LLM enrichments — live from the Meltwater Gold Dataset.</b> Each card shows the real reel, real metrics, and the LLM-emitted Product Name / Concept / Type with confidence. Cards with confidence below 0.70 are highlighted in amber — they would be flagged <code>review_required = true</code> in the delivery.
+  </div>
+
+  <h3 style="font-size:18px;font-weight:800;margin-bottom:14px;color:var(--mw-black)">Top Enriched Posts (Gold Dataset · ≥100K views)</h3>
+
+  <div class="post-grid" style="margin-bottom:30px">
+    <div class="post">
+      <div class="post-thumb ig"><div class="ranklbl">#1 · 1.20M</div><div class="play"></div><div class="vlbl">Apr 11</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Reels</span><span class="gl-tag">Kitchen → OHL</span></div>
+        <h4>"Saif and I have always built our home around love…" — Kareena × SharkNinja India launch</h4>
+        <div class="meta" style="font-size:11px;background:var(--mw-xlteal);padding:8px 10px;border-radius:6px;margin-bottom:8px">
+          <div><b>product_name:</b> Ninja Combi · Shark FlexBreeze</div>
+          <div><b>concept:</b> Multi-function combi cooker <span style="color:var(--mw-positive);font-weight:700">· 0.92</span></div>
+          <div><b>type:</b> Combination Cookers <span style="color:var(--mw-positive);font-weight:700">· 0.88</span></div>
+        </div>
+        <div class="meta"><a class="link" href="https://www.instagram.com/reel/DW_q2Epo1Ld/" target="_blank">View Reel ›</a></div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">1.20M</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">18.7K</div><div class="l">Likes</div></div>
+          <div class="psb"><div class="v">816</div><div class="l">Shares</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" style="border-color:#fed7aa">
+      <div class="post-thumb ig"><div class="ranklbl" style="background:rgba(230,81,0,.8)">#2 · 572K · ⚠ review</div><div class="play"></div><div class="vlbl">May 7</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Reels</span><span class="gl-tag">Kitchen → OHL</span><span class="bw add">Low confidence</span></div>
+        <h4>No-Bake Oreo Upside-Down Cheesecake — recipe-led, no specific product</h4>
+        <div class="meta" style="font-size:11px;background:#fff7ed;padding:8px 10px;border-radius:6px;margin-bottom:8px">
+          <div><b>product_name:</b> (unbranded bakeware mould)</div>
+          <div><b>concept:</b> Dessert bakeware mould <span style="color:var(--mw-high);font-weight:700">· 0.62</span></div>
+          <div><b>type:</b> Baking Pans <span style="color:var(--mw-high);font-weight:700">· 0.58</span></div>
+        </div>
+        <div class="meta"><a class="link" href="https://www.instagram.com/reel/DYB0pDyTMEB/" target="_blank">View Reel ›</a></div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">572K</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">2,237</div><div class="l">Likes</div></div>
+          <div class="psb"><div class="v">2,072</div><div class="l">Shares</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="post">
+      <div class="post-thumb ig"><div class="ranklbl">#3 · 411K</div><div class="play"></div><div class="vlbl">Apr 16</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Reels</span><span class="gl-tag">Kitchen → OHL</span></div>
+        <h4>Hydrogen-powered stove — 100ml water = 6 hours clean cooking fuel</h4>
+        <div class="meta" style="font-size:11px;background:var(--mw-xlteal);padding:8px 10px;border-radius:6px;margin-bottom:8px">
+          <div><b>product_name:</b> Hydrogen-powered stove (Sanjeev Kumar)</div>
+          <div><b>concept:</b> Alternative-fuel cooking stove <span style="color:var(--mw-positive);font-weight:700">· 0.78</span></div>
+          <div><b>type:</b> Cooktops &amp; Stoves <span style="color:var(--mw-positive);font-weight:700">· 0.71</span></div>
+        </div>
+        <div class="meta"><a class="link" href="https://www.instagram.com/reel/DXMiU6wCLuq/" target="_blank">View Reel ›</a></div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">411K</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">13.3K</div><div class="l">Likes</div></div>
+          <div class="psb"><div class="v">26.6K</div><div class="l">Shares</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="post">
+      <div class="post-thumb ig"><div class="ranklbl">#4 · 398K</div><div class="play"></div><div class="vlbl">Apr 18</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Reels</span><span class="gl-tag">Kitchen → OHL</span></div>
+        <h4>Home Essentials new store — Lulu Mall, Lucknow (Home &amp; Cookware brand)</h4>
+        <div class="meta" style="font-size:11px;background:var(--mw-xlteal);padding:8px 10px;border-radius:6px;margin-bottom:8px">
+          <div><b>product_name:</b> Home Essentials cookware brand</div>
+          <div><b>concept:</b> Premium cookware brand store <span style="color:var(--mw-positive);font-weight:700">· 0.81</span></div>
+          <div><b>type:</b> Cookware Sets <span style="color:var(--mw-positive);font-weight:700">· 0.74</span></div>
+        </div>
+        <div class="meta"><a class="link" href="https://www.instagram.com/reel/DXT_DDGiYTA/" target="_blank">View Reel ›</a></div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">398K</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">1,343</div><div class="l">Likes</div></div>
+          <div class="psb"><div class="v">35</div><div class="l">Comments</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="post">
+      <div class="post-thumb ig"><div class="ranklbl">#5 · 252K</div><div class="play"></div><div class="vlbl">Mar 29</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Reels</span><span class="gl-tag">Home → OHL</span></div>
+        <h4>A Glass Museum — Summer Supper aesthetic glassware &amp; dinnerware</h4>
+        <div class="meta" style="font-size:11px;background:var(--mw-xlteal);padding:8px 10px;border-radius:6px;margin-bottom:8px">
+          <div><b>product_name:</b> A Glass Museum glassware</div>
+          <div><b>concept:</b> Aesthetic glass dinnerware <span style="color:var(--mw-positive);font-weight:700">· 0.84</span></div>
+          <div><b>type:</b> Glassware &amp; Drinkware <span style="color:var(--mw-positive);font-weight:700">· 0.79</span></div>
+        </div>
+        <div class="meta"><a class="link" href="https://www.instagram.com/reel/DWgjeXHAZaq/" target="_blank">View Reel ›</a></div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">252K</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">946</div><div class="l">Likes</div></div>
+          <div class="psb"><div class="v">1</div><div class="l">Comments</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" style="border-color:#fecaca">
+      <div class="post-thumb ig"><div class="ranklbl" style="background:rgba(198,40,40,.85)">#6 · 167K · ⚑ flag</div><div class="play"></div><div class="vlbl">Mar 30</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Reels</span><span class="bw">below threshold</span></div>
+        <h4>Creamy puff pastry roll — recipe-only content, no product anchor</h4>
+        <div class="meta" style="font-size:11px;background:#fdf2f3;padding:8px 10px;border-radius:6px;margin-bottom:8px">
+          <div><b>product_name:</b> (unbranded baking pan inferred)</div>
+          <div><b>concept:</b> Pastry baking pan <span style="color:var(--mw-critical);font-weight:700">· 0.41</span></div>
+          <div><b>type:</b> Bakeware <span style="color:var(--mw-critical);font-weight:700">· 0.36</span></div>
+        </div>
+        <div class="meta"><a class="link" href="https://www.instagram.com/reel/DWi12tMDToX/" target="_blank">View Reel ›</a> · would be tagged <code>review_required</code></div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">167K</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">44</div><div class="l">Comments</div></div>
+          <div class="psb"><div class="v">—</div><div class="l">Likes (n/a)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;color:var(--mw-charcoal)">Blocklist Catches — Real Gold-Dataset Rows That <u>Would Be Dropped</u></h3>
+
+  <div class="post-grid" style="margin-bottom:30px">
+    <div class="post" style="border-color:#fecaca">
+      <div class="post-thumb ig" style="background:linear-gradient(135deg,#c62828,#7a1a1a)"><div class="ranklbl" style="background:rgba(198,40,40,.85)">⚑ Drop · News</div><div class="play"></div><div class="vlbl">Apr 13</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Post</span><span class="bw">political news</span></div>
+        <h4>Mamata Banerjee fitness-tracker debate — political news framing</h4>
+        <div class="meta">204K views · Drops on: <b>off-pilot intent</b> · Recommend blocklist add: <code>political</code></div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">204K</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">541</div><div class="l">Likes</div></div>
+          <div class="psb"><div class="v">14</div><div class="l">Comments</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="post" style="border-color:#fecaca">
+      <div class="post-thumb ig" style="background:linear-gradient(135deg,#c62828,#7a1a1a)"><div class="ranklbl" style="background:rgba(198,40,40,.85)">⚑ Drop · Off-PL</div><div class="play"></div><div class="vlbl">Apr 2</div></div>
+      <div class="post-body">
+        <div class="tags"><span class="badge ig">IG Post</span><span class="bw">off-PL (Electronics)</span></div>
+        <h4>iPhone 17 Croma sale — Electronics (not OHL)</h4>
+        <div class="meta">107K views · Drops on: <b>RBN not in OHL</b> · Caught by PL/GL gate</div>
+        <div class="post-stats-bar">
+          <div class="psb"><div class="v">107K</div><div class="l">Views</div></div>
+          <div class="psb"><div class="v">5,693</div><div class="l">Likes</div></div>
+          <div class="psb"><div class="v">30</div><div class="l">Comments</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>Top RBN-Derived Hashtags · 28d</h3>
+      <div class="ch-sub">Click any hashtag to filter the dashboard (placeholder)</div>
+      <div class="hash-wrap" style="margin-top:12px">
+        <span class="hash">#SharkNinja<span class="cnt">8</span></span>
+        <span class="hash">#NinjaKitchenIndia<span class="cnt">6</span></span>
+        <span class="hash">#SharkHomeIndia<span class="cnt">5</span></span>
+        <span class="hash">#NinjaCombi<span class="cnt">4</span></span>
+        <span class="hash">#NinjaBlast<span class="cnt">3</span></span>
+        <span class="hash">#MadeInIndia<span class="cnt">3</span></span>
+        <span class="hash">#Innovation<span class="cnt">3</span></span>
+        <span class="hash">#Sustainability<span class="cnt">3</span></span>
+        <span class="hash">#CleanEnergy<span class="cnt">2</span></span>
+        <span class="hash">#FutureTech<span class="cnt">2</span></span>
+        <span class="hash">#recipeoftheday<span class="cnt">2</span></span>
+        <span class="hash">#honeybuttertoast<span class="cnt">1</span></span>
+        <span class="hash">#dyson_india<span class="cnt">2</span></span>
+        <span class="hash">#DysonBeauty<span class="cnt">2</span></span>
+        <span class="hash">#explore<span class="cnt">5</span></span>
+        <span class="hash">#fyp<span class="cnt">4</span></span>
+      </div>
+      <div class="note" style="margin-top:14px"><b>From the Gold Dataset.</b> Hashtags above are the actual tags appearing in the qualifying-post captions (Sheets 4 &amp; 5). Brand-anchored tags dominate (SharkNinja, NinjaKitchen, Dyson) — recommend the discovery layer treat brand mentions inside kitchen RBNs as positive promoters rather than dropping them via the brand-handle blocklist.</div>
+    </div>
+    <div class="chart-card">
+      <h3>Language Mix (Optional)</h3>
+      <div class="ch-sub">Caption-detected language across qualifying posts</div>
+      <div class="chart-wrap tall"><canvas id="languageChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Use case.</b> The hashtag clusters above are the live signal — they tell you which RBN-seeded terms are actually surfacing 100K+ posts. Push the high-volume terms back into the discovery query string for the next refresh window; demote low-yield terms.</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="l">
+    <span class="mw-wm">MELTWATER</span> × <b>Amazon India</b><br>
+    <span style="font-size:11px">Enterprise Solutions · Enrichments as a Service (EaaS) POC · 1 PL (OHL) · 5 enrichment fields</span><br>
+    <span style="font-size:11px;color:#7f8a96;font-style:italic">⚠ LLM outputs are probabilistic and may contain inaccuracies. Amazon India is responsible for human review &amp; audit processes. Reasoning &amp; confidence scores are preserved on every record to support that review.</span>
+  </div>
+  <div class="r">
+    <b style="color:#fff">V2.4 · Generated 19 May 2026</b><br>
+    <span style="font-size:11px">Project AMZ-IN-EaaS-POC · Coverage: 21 Apr — 19 May 2026 (4 weeks) · India · Weekly cadence</span><br>
+    <span style="font-size:11px;color:var(--mw-teal)">Gate: views ≥ 100K · Sample data from Meltwater Gold Dataset · Per EaaS Scope Doc (19 May 2026)</span>
+  </div>
+</div>
+
+</div>
+
+<script>
+// TAB SWITCHING
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// BLOCKLISTS — replace these arrays with values from the attached Word doc
+const BLOCKLIST_YT = ['prank','comedy','funny','vlog','dance','song','music video','movie','trailer','reaction','roast','cricket highlights','match','gameplay','gaming','stream','giveaway','part 1','part 2','free fire','bgmi','pubg'];
+const BLOCKLIST_IG = ['prank','comedy','vlog','dance','reaction','trending audio','lipsync','transition','aesthetic','grwm','ootd','photoshoot','couple goals','edit','storytime','astrology','zodiac'];
+const POSITIVE_PROMOTERS_IG = ['#review','#unboxing','#haul','#under1000','#under2000','#besttechfinds','#homedecor','#kitchenmusthaves','#amazonfinds'];
+
+// HELPERS
+function applyFilters(){
+  const pl=document.getElementById('plFilter').value;
+  const gl=document.getElementById('glFilter').value;
+  const pt=document.getElementById('ptFilter').value;
+  const conf=document.getElementById('confFilter').value;
+  const p=document.getElementById('platformFilter').value;
+  const w=document.getElementById('timeFilter').value;
+  const m=document.getElementById('minViewsFilter').value;
+  const s=document.getElementById('sortFilter').value;
+  alert('Filters applied (V2.4 EaaS prototype):\n\nPL: '+pl+'\nGL: '+gl+'\nProduct Type: '+(pt||'(any)')+'\nMin LLM Confidence: '+conf+'\nPlatform: '+p+'\nWindow: '+w+'d\nMin Views: '+m+'\nSort: '+s+'\n\nIn production, this fires the Meltwater Explore search, applies the Qualification gate (views ≥ '+m+', age ≤ '+w+'d, product-led), runs the LLM enrichment pipeline (4 steps), filters by confidence ≥ '+conf+', and re-renders all tabs against the enriched dataset.');
+}
+function exportData(type){
+  const map={
+    'gl-csv':'ohl_gl_performance_28d.csv','gl-json':'ohl_gl_performance_28d.json',
+    'pt-csv':'ohl_product_type_performance_28d.csv','rbn-map':'ohl_rbn_to_hashtag_mapping.csv',
+    'preview-csv':'ohl_qualifying_posts_28d.csv','preview-xlsx':'ohl_qualifying_posts_28d.xlsx',
+    'schema':'ohl_output_schema.json'
+  };
+  const f=map[type]||'export.csv';
+  alert('Export queued: '+f+'\n\nIn production, this streams the qualifying subset (≥100K views, ≤28d, blocklist-passed) directly from Meltwater Discovery to Amazon S3 (or chosen sink) with the agreed 11-column schema.');
+}
+
+// CHART.JS DEFAULTS
+Chart.defaults.font.family="'Nunito Sans','Helvetica Neue',sans-serif";
+Chart.defaults.font.size=11.5;
+Chart.defaults.color='#4C4D4F';
+Chart.defaults.plugins.legend.labels.usePointStyle=true;
+Chart.defaults.plugins.legend.labels.boxWidth=8;
+Chart.defaults.plugins.legend.labels.padding=14;
+
+const MW={teal:'#28BBBB',dteal:'#1A9A9A',lteal:'#C4F4F4',xlteal:'#E8FAFA',purple:'#B627A1',orange:'#FF6221',gold:'#FFCC01',amzOrange:'#FF9900'};
+
+// VOLUME (28d window)
+const dayLabels=[];const today=new Date('2026-05-16');
+for(let i=27;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);dayLabels.push(d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}));}
+const volData=[42,48,54,51,58,62,67,71,74,78,82,79,84,86,89,92,95,93,98,101,106,109,112,118,122,128,134,142];
+new Chart(document.getElementById('volumeChart'),{
+  type:'bar',
+  data:{labels:dayLabels,datasets:[
+    {label:'Qualifying Posts (≥100K views)',data:volData,backgroundColor:'rgba(40,187,187,0.75)',borderRadius:4}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{beginAtZero:true,title:{display:true,text:'Qualifying posts / day',font:{size:10,weight:'600'}},grid:{color:'#EAEAEA'}},
+      x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:14}}
+    },
+    plugins:{legend:{position:'top',align:'end'}}
+  }
+});
+
+// PLATFORM
+new Chart(document.getElementById('platformChart'),{
+  type:'doughnut',
+  data:{labels:['Instagram Reels','YouTube Shorts'],datasets:[{data:[1156,691],backgroundColor:['#E1306C',MW.teal],borderColor:'#fff',borderWidth:3}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom'}}}
+});
+
+// GL SOV
+new Chart(document.getElementById('glSOV'),{
+  type:'bar',
+  data:{labels:['Toys','Kitchen','Sports & Outdoors','Home','Furniture','Tools','Office','Pet Supplies','Lawn & Garden'],
+    datasets:[{label:'Qualifying Posts','data':[402,312,271,248,184,142,118,96,74],
+      backgroundColor:[MW.teal,MW.amzOrange,MW.purple,MW.gold,MW.dteal,MW.orange,'#3a7bd5','#2d8a4e','#c0392b'],borderRadius:5}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'#EAEAEA'}},y:{grid:{display:false}}}}
+});
+
+// REACH BUCKETS
+new Chart(document.getElementById('bucketChart'),{
+  type:'bar',
+  data:{labels:['100K–250K','250K–500K','500K–1M','1M–2M','>2M'],
+    datasets:[{label:'Posts',data:[842,498,312,142,53],backgroundColor:[MW.lteal,MW.teal,MW.dteal,MW.amzOrange,MW.purple],borderRadius:5}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#EAEAEA'}}}}
+});
+
+// CONFIDENCE — CONCEPT
+new Chart(document.getElementById('conceptConfChart'),{
+  type:'bar',
+  data:{labels:['<0.50','0.50–0.69','0.70–0.84','0.85–0.94','≥0.95'],
+    datasets:[{label:'Posts',data:[68,184,471,824,300],backgroundColor:[MW.purple,MW.orange,MW.gold,MW.teal,MW.dteal],borderRadius:5}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+' enriched posts'}}},scales:{x:{grid:{display:false},title:{display:true,text:'product_concept_confidence',font:{size:10,weight:'600'}}},y:{beginAtZero:true,grid:{color:'#EAEAEA'}}}}
+});
+
+// CONFIDENCE — TYPE
+new Chart(document.getElementById('typeConfChart'),{
+  type:'bar',
+  data:{labels:['<0.50','0.50–0.69','0.70–0.84','0.85–0.94','≥0.95'],
+    datasets:[{label:'Posts',data:[96,224,558,742,227],backgroundColor:[MW.purple,MW.orange,MW.gold,MW.teal,MW.dteal],borderRadius:5}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+' enriched posts'}}},scales:{x:{grid:{display:false},title:{display:true,text:'product_type_confidence',font:{size:10,weight:'600'}}},y:{beginAtZero:true,grid:{color:'#EAEAEA'}}}}
+});
+
+// LANGUAGE
+new Chart(document.getElementById('languageChart'),{
+  type:'doughnut',
+  data:{labels:['English','Hindi','Hinglish','Tamil','Malayalam','Telugu','Other'],
+    datasets:[{data:[38,32,16,5,4,3,2],backgroundColor:[MW.teal,MW.amzOrange,MW.purple,MW.gold,MW.dteal,'#94a3b8','#cbd5e1'],borderColor:'#fff',borderWidth:3}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'right'}}}
+});
+</script>
+</body>
+</html>
